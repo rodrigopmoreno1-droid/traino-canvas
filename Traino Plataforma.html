@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Traino · Plataforma completa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Archivo+Black&family=Oswald:wght@500;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  html, body { margin: 0; padding: 0; background: #2a2619; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #app { min-height: 100vh; }
+  * { box-sizing: border-box; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+  window.TRAINO_TWEAKS = /*EDITMODE-BEGIN*/{
+    "theme": "light",
+    "accent": "#E11D48",
+    "display": "Anton",
+    "radius": 1
+  }/*EDITMODE-END*/;
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="traino/design-canvas.jsx"></script>
+<script type="text/babel" src="traino/tweaks-panel.jsx"></script>
+
+<script type="text/babel" src="traino/tokens.jsx"></script>
+<script type="text/babel" src="traino/icons.jsx"></script>
+<script type="text/babel" src="traino/ui.jsx"></script>
+
+<script type="text/babel" src="traino/data.jsx"></script>
+<script type="text/babel" src="traino/landing.jsx"></script>
+<script type="text/babel" src="traino/auth.jsx"></script>
+<script type="text/babel" src="traino/pro-desktop.jsx"></script>
+<script type="text/babel" src="traino/pro-mobile.jsx"></script>
+<script type="text/babel" src="traino/aluno.jsx"></script>
+<script type="text/babel" src="traino/admin.jsx"></script>
+<script type="text/babel" src="traino/library.jsx"></script>
+
+<!-- Finance · Stripe Connect-ready -->
+<script type="text/babel" src="traino/finance-data.jsx"></script>
+<script type="text/babel" src="traino/finance-ui.jsx"></script>
+<script type="text/babel" src="traino/finance-coach.jsx"></script>
+<script type="text/babel" src="traino/finance-coach-mobile.jsx"></script>
+<script type="text/babel" src="traino/finance-aluno.jsx"></script>
+<script type="text/babel" src="traino/admin-redesign.jsx"></script>
+
+<script type="text/babel">
+  const { useMemo } = React;
+
+  function App() {
+    const [tw, setTweak] = useTweaks(window.TRAINO_TWEAKS);
+    const theme = tw.theme || 'light';
+    const accent = tw.accent || '#E11D48';
+    const radius = tw.radius != null ? tw.radius : 1;
+
+    const t = useTheme(theme, accent, radius);
+    const tDark = useTheme('dark', accent, radius);
+    const tLight = useTheme('light', accent, radius);
+
+    // display font override
+    const displayFont = tw.display === 'Anton' ? '"Anton", system-ui'
+      : tw.display === 'Bebas' ? '"Bebas Neue", system-ui'
+      : tw.display === 'Archivo' ? '"Archivo Black", system-ui'
+      : tw.display === 'Oswald' ? '"Oswald", system-ui'
+      : '"Anton", system-ui';
+
+    return (
+      <>
+        <style>{`
+          :root {
+            --display: ${displayFont};
+            --body: "Inter Tight", system-ui, sans-serif;
+            --mono: "JetBrains Mono", monospace;
+            --accent: ${accent};
+          }
+        `}</style>
+
+        <DesignCanvas>
+          <DCSection id="landing" title="Landing page" subtitle="Vendendo a Traino para personal trainers">
+            <DCArtboard id="landing-full" label="Landing — desktop" width={1440} height={3600}>
+              <LandingDesktop theme={t} />
+            </DCArtboard>
+            <DCArtboard id="landing-mobile" label="Landing — mobile" width={420} height={2400}>
+              <LandingMobile theme={t} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="auth" title="Autenticação · Onboarding" subtitle="Login, cadastro, recuperação, convite, primeiro acesso">
+            <DCArtboard id="auth-login-pro" label="Login Professor" width={420} height={820}>
+              <AuthLoginPro theme={t} />
+            </DCArtboard>
+            <DCArtboard id="auth-login-aluno" label="Login Aluno" width={420} height={820}>
+              <AuthLoginAluno theme={tDark} />
+            </DCArtboard>
+            <DCArtboard id="auth-login-admin" label="Login Admin" width={420} height={820}>
+              <AuthLoginAdmin theme={tDark} />
+            </DCArtboard>
+            <DCArtboard id="auth-cadastro" label="Cadastro Professor" width={420} height={820}>
+              <AuthCadastro theme={t} />
+            </DCArtboard>
+            <DCArtboard id="auth-recover" label="Recuperar senha" width={420} height={820}>
+              <AuthRecover theme={t} />
+            </DCArtboard>
+            <DCArtboard id="auth-confirm" label="Confirmação e-mail" width={420} height={820}>
+              <AuthConfirm theme={t} />
+            </DCArtboard>
+            <DCArtboard id="auth-convite" label="Convite de aluno" width={420} height={820}>
+              <AuthConvite theme={t} />
+            </DCArtboard>
+            <DCArtboard id="auth-first" label="Primeiro acesso" width={420} height={820}>
+              <AuthFirst theme={t} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="pro-desktop" title="App do Professor · Desktop" subtitle="Visão estratégica, gestão de carteira, operação diária">
+            <DCArtboard id="pro-home" label="Home · Painel" width={1440} height={900}>
+              <ProHome theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-home-dark" label="Home · Dark" width={1440} height={900}>
+              <ProHome theme={tDark} />
+            </DCArtboard>
+            <DCArtboard id="pro-alunos" label="Lista de alunos" width={1440} height={900}>
+              <ProAlunos theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-aluno-perfil" label="Perfil do aluno · Visão geral" width={1440} height={900}>
+              <ProAlunoPerfil theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-aluno-treinos" label="Perfil · Treinos" width={1440} height={900}>
+              <ProAlunoTreinos theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-treino-builder" label="Criador de treino" width={1440} height={900}>
+              <ProTreinoBuilder theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-agenda" label="Agenda semanal" width={1440} height={900}>
+              <ProAgenda theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-financeiro" label="Financeiro" width={1440} height={900}>
+              <ProFinanceiro theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-chat" label="Chat com alunos" width={1440} height={900}>
+              <ProChat theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-anamnese" label="Anamnese" width={1440} height={900}>
+              <ProAnamnese theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-relatorios" label="Relatórios e evolução" width={1440} height={900}>
+              <ProRelatorios theme={t} />
+            </DCArtboard>
+            <DCArtboard id="pro-docs" label="Documentos do aluno" width={1440} height={900}>
+              <ProDocs theme={t} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="pro-mobile" title="App do Professor · Mobile" subtitle="iOS — coach em movimento">
+            <DCArtboard id="pm-home" label="Home" width={390} height={844}>
+              <Phone theme={t}><ProMobHome theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-alunos" label="Alunos" width={390} height={844}>
+              <Phone theme={t}><ProMobAlunos theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-aluno" label="Perfil aluno" width={390} height={844}>
+              <Phone theme={t}><ProMobAluno theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-treino" label="Criador treino" width={390} height={844}>
+              <Phone theme={t}><ProMobTreino theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-agenda" label="Agenda do dia" width={390} height={844}>
+              <Phone theme={t}><ProMobAgenda theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-financeiro" label="Financeiro" width={390} height={844}>
+              <Phone theme={t}><ProMobFinanceiro theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-chat" label="Chat" width={390} height={844}>
+              <Phone theme={t}><ProMobChat theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="pm-mais" label="Mais" width={390} height={844}>
+              <Phone theme={t}><ProMobMais theme={t}/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="aluno" title="App do Aluno · Mobile" subtitle="Foco em motivação, simplicidade, gamificação">
+            <DCArtboard id="al-home" label="Home" width={390} height={844}>
+              <Phone theme={tDark} statusInk={tDark.ink}><AlHome theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-home-light" label="Home · Light" width={390} height={844}>
+              <Phone theme={tLight}><AlHome theme={tLight}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-treino" label="Treino do dia" width={390} height={844}>
+              <Phone theme={tDark}><AlTreinoDoDia theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-lista" label="Lista de treinos" width={390} height={844}>
+              <Phone theme={tDark}><AlListaTreinos theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-player" label="Execução · Player" width={390} height={844}>
+              <Phone theme={tDark}><AlPlayer theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-progresso" label="Progresso" width={390} height={844}>
+              <Phone theme={tDark}><AlProgresso theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-fotos" label="Fotos de evolução" width={390} height={844}>
+              <Phone theme={tDark}><AlFotos theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-xp" label="XP / Conquistas" width={390} height={844}>
+              <Phone theme={tDark}><AlXP theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-chat" label="Chat com professor" width={390} height={844}>
+              <Phone theme={tDark}><AlChat theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-agenda" label="Agenda" width={390} height={844}>
+              <Phone theme={tDark}><AlAgenda theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-pagto" label="Pagamento" width={390} height={844}>
+              <Phone theme={tDark}><AlPagamento theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-perfil" label="Perfil" width={390} height={844}>
+              <Phone theme={tDark}><AlPerfil theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="al-notif" label="Notificações" width={390} height={844}>
+              <Phone theme={tDark}><AlNotif theme={tDark}/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="admin" title="Painel Admin" subtitle="Negócio, operação, suporte, QA">
+            <DCArtboard id="ad-dash" label="Dashboard" width={1440} height={900}>
+              <AdDash theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-prof" label="Professores" width={1440} height={900}>
+              <AdProfessores theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-prof-detalhe" label="Professor · detalhe + ações" width={1440} height={900}>
+              <AdProfDetalhe theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-alunos" label="Alunos" width={1440} height={900}>
+              <AdAlunos theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-exerc" label="Exercícios" width={1440} height={900}>
+              <AdExercicios theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-xp" label="XP · Streak" width={1440} height={900}>
+              <AdXP theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-marketing" label="Marketing · Banners" width={1440} height={900}>
+              <AdMarketing theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-leads" label="Leads" width={1440} height={900}>
+              <AdLeads theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-planos" label="Planos · Stripe" width={1440} height={900}>
+              <AdPlanos theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-suporte" label="Suporte · Tickets" width={1440} height={900}>
+              <AdSuporte theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-auditoria" label="Auditoria · Logs" width={1440} height={900}>
+              <AdAuditoria theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="ad-qa" label="QA · Utilitários" width={1440} height={900}>
+              <AdQA theme={tDark}/>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="admin-redesign" title="Admin Redesign · Telas novas" subtitle="11 telas conforme ADMIN_REDESIGN_PROMPT.md — visão financeira separada (MRR/GMV), revisão bancária, webhooks, planos com matriz, logs e canais">
+            <DCArtboard id="adr-finvisao" label="01 · Visão Financeira (MRR vs GMV)" width={1440} height={900}>
+              <AdFinVisao theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-cobrancas" label="02 · Cobranças (todas)" width={1440} height={900}>
+              <AdFinCobrancas theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-transacoes" label="03 · Transações (breakdown)" width={1440} height={900}>
+              <AdFinTransacoes theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-repasses" label="04 · Repasses (payouts)" width={1440} height={900}>
+              <AdFinRepasses theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-inadimplentes" label="05 · Inadimplentes + régua" width={1440} height={900}>
+              <AdFinInadimplentes theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank" label="06 · Contas Bancárias · revisão" width={1440} height={900}>
+              <AdContasBancarias theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank-revealed" label="06b · Contas Bancárias · dados revelados (auditado)" width={1440} height={900}>
+              <AdContasBancarias theme={tDark} revealedData/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank-restricted" label="06c · Contas Bancárias · status restrito" width={1440} height={900}>
+              <AdContasBancarias theme={tDark} selectedId="br4"/>
+            </DCArtboard>
+            <DCArtboard id="adr-webhooks" label="07 · Webhooks & Gateway" width={1440} height={900}>
+              <AdWebhooks theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-planos" label="08 · Planos & Features (matriz + overrides)" width={1440} height={900}>
+              <AdPlanos theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-logs" label="09 · Logs de envio (push · email · WA)" width={1440} height={900}>
+              <AdLogsEnvio theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-canais" label="10 · Canais (WhatsApp não conectado)" width={1440} height={900}>
+              <AdCanais theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-config" label="11 · Configurações (taxas + crons)" width={1440} height={900}>
+              <AdConfiguracoes theme={tDark}/>
+            </DCArtboard>
+
+            <DCArtboard id="adr-finvisao-light" label="01L · Visão Financeira · Light" width={1440} height={900}>
+              <AdFinVisao theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-cobrancas-light" label="02L · Cobranças · Light" width={1440} height={900}>
+              <AdFinCobrancas theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-transacoes-light" label="03L · Transações · Light" width={1440} height={900}>
+              <AdFinTransacoes theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-repasses-light" label="04L · Repasses · Light" width={1440} height={900}>
+              <AdFinRepasses theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-inadimplentes-light" label="05L · Inadimplentes · Light" width={1440} height={900}>
+              <AdFinInadimplentes theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank-light" label="06L · Contas Bancárias · Light" width={1440} height={900}>
+              <AdContasBancarias theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-webhooks-light" label="07L · Webhooks & Gateway · Light" width={1440} height={900}>
+              <AdWebhooks theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-planos-light" label="08L · Planos & Features · Light" width={1440} height={900}>
+              <AdPlanos theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-logs-light" label="09L · Logs de envio · Light" width={1440} height={900}>
+              <AdLogsEnvio theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-canais-light" label="10L · Canais · Light" width={1440} height={900}>
+              <AdCanais theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-config-light" label="11L · Configurações · Light" width={1440} height={900}>
+              <AdConfiguracoes theme={tLight}/>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="finance" title="Financeiro · Stripe Connect" subtitle="Cobranças, repasses, recebimentos e checkout — pronto para integração">
+            <DCArtboard id="fin-coach-dashboard"        label="Coach · Painel financeiro"       width={1440} height={900}>
+              <CoachFinanceDashboard theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-dashboard-warn"   label="Coach · Painel · conta pendente" width={1440} height={900}>
+              <CoachFinanceDashboard theme={t} accountStatus="pending_verification"/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-dashboard-empty"  label="Coach · Painel · primeiro acesso" width={1440} height={900}>
+              <CoachFinanceDashboard theme={t} accountStatus="not_configured" empty/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-charges"          label="Coach · Cobranças"                width={1440} height={900}>
+              <CoachFinanceCharges theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-charges-modal"    label="Coach · Cobranças · nova cobrança" width={1440} height={900}>
+              <CoachFinanceCharges theme={t} showModal/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-charge-detail"    label="Coach · Cobrança · detalhe"       width={1440} height={900}>
+              <CoachFinanceChargeDetail theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-payouts"          label="Coach · Repasses"                 width={1440} height={900}>
+              <CoachFinancePayouts theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-settings"         label="Coach · Recebimentos · ativa"     width={1440} height={900}>
+              <CoachFinanceSettings theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-settings-pending" label="Coach · Recebimentos · pendente"  width={1440} height={900}>
+              <CoachFinanceSettings theme={t} accountStatus="pending_verification"/>
+            </DCArtboard>
+            <DCArtboard id="fin-coach-settings-empty"   label="Coach · Recebimentos · sem config" width={1440} height={900}>
+              <CoachFinanceSettings theme={t} accountStatus="not_configured"/>
+            </DCArtboard>
+
+            <DCArtboard id="fin-mob-dashboard" label="Coach mobile · Painel" width={390} height={844}>
+              <Phone theme={t}><CoachFinanceDashboardMobile theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-mob-charges" label="Coach mobile · Cobranças" width={390} height={844}>
+              <Phone theme={t}><CoachFinanceChargesMobile theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-mob-payouts" label="Coach mobile · Repasses" width={390} height={844}>
+              <Phone theme={t}><CoachFinancePayoutsMobile theme={t}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-mob-settings" label="Coach mobile · Recebimentos" width={390} height={844}>
+              <Phone theme={t}><CoachFinanceSettingsMobile theme={t}/></Phone>
+            </DCArtboard>
+
+            <DCArtboard id="fin-al-billing"          label="Aluno · Mensalidade · a pagar"  width={390} height={844}>
+              <Phone theme={tDark}><StudentBilling theme={tDark}/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-billing-overdue"  label="Aluno · Mensalidade · atrasada" width={390} height={844}>
+              <Phone theme={tDark}><StudentBilling theme={tDark} overdue/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-billing-paid"     label="Aluno · Mensalidade · em dia"   width={390} height={844}>
+              <Phone theme={tDark}><StudentBilling theme={tDark} allPaid/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-checkout-pix"     label="Aluno · Checkout · Pix"          width={390} height={844}>
+              <Phone theme={tDark}><StudentCheckout theme={tDark} state="pix"/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-checkout-card"    label="Aluno · Checkout · Cartão"      width={390} height={844}>
+              <Phone theme={tDark}><StudentCheckout theme={tDark} state="card"/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-checkout-loading" label="Aluno · Checkout · Processando"  width={390} height={844}>
+              <Phone theme={tDark}><StudentCheckout theme={tDark} state="loading"/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-checkout-pending" label="Aluno · Checkout · Aguardando Pix" width={390} height={844}>
+              <Phone theme={tDark}><StudentCheckout theme={tDark} state="pending"/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-checkout-approved" label="Aluno · Checkout · Aprovado"    width={390} height={844}>
+              <Phone theme={tDark}><StudentCheckout theme={tDark} state="approved"/></Phone>
+            </DCArtboard>
+            <DCArtboard id="fin-al-checkout-declined" label="Aluno · Checkout · Recusado"    width={390} height={844}>
+              <Phone theme={tDark}><StudentCheckout theme={tDark} state="declined"/></Phone>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="library" title="Biblioteca de componentes" subtitle="Tokens, base + estados, modais, toasts, formulários">
+            <DCArtboard id="lib-tokens" label="Tokens · Tipografia + cor" width={1440} height={900}>
+              <LibTokens theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="lib-buttons" label="Botões · Inputs · Switches" width={1440} height={900}>
+              <LibButtons theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="lib-cards" label="Cards · Stats · Badges" width={1440} height={900}>
+              <LibCards theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="lib-tabela" label="Tabelas · Filtros · Paginação" width={1440} height={900}>
+              <LibTabela theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="lib-modais" label="Modais · Drawers · Confirmação" width={1440} height={900}>
+              <LibModais theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="lib-states" label="Estados · Empty · Loading · Erro" width={1440} height={900}>
+              <LibStates theme={t}/>
+            </DCArtboard>
+            <DCArtboard id="lib-toasts" label="Toasts · Notificações" width={1440} height={900}>
+              <LibToasts theme={t}/>
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+
+        <TweaksPanel title="Tweaks · Traino">
+          <TweakSection label="Tema">
+            <TweakRadio
+              label="Modo"
+              value={tw.theme}
+              onChange={(v) => setTweak('theme', v)}
+              options={[
+                { label: 'Light', value: 'light' },
+                { label: 'Dark', value: 'dark' },
+              ]}
+            />
+          </TweakSection>
+          <TweakSection label="Marca">
+            <TweakColor
+              label="Cor de destaque"
+              value={accent}
+              onChange={(v) => setTweak('accent', v)}
+              options={['#E11D48', '#DC2626', '#F43F5E', '#F97316', '#FB923C']}
+            />
+            <TweakSelect
+              label="Fonte display"
+              value={tw.display || 'Anton'}
+              onChange={(v) => setTweak('display', v)}
+              options={[
+                { label: 'Anton (atual)', value: 'Anton' },
+                { label: 'Bebas Neue', value: 'Bebas' },
+                { label: 'Archivo Black', value: 'Archivo' },
+                { label: 'Oswald', value: 'Oswald' },
+              ]}
+            />
+          </TweakSection>
+          <TweakSection label="Forma">
+            <TweakSlider
+              label="Cantos arredondados"
+              value={radius}
+              onChange={(v) => setTweak('radius', v)}
+              min={0.5} max={1.6} step={0.1}
+            />
+          </TweakSection>
+        </TweaksPanel>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+</script>
+</body>
+</html>

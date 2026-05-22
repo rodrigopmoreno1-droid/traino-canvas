@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "traino",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "7654"],
+      "port": 7654,
+      "autoPort": false
+    }
+  ]
+}

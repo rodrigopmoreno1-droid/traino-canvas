@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Traino · Admin Redesign</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Archivo+Black&family=Oswald:wght@500;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  html, body { margin: 0; padding: 0; background: #0e0d0a; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #app { min-height: 100vh; }
+  * { box-sizing: border-box; }
+  button { font: inherit; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+  window.TRAINO_TWEAKS = {
+    "theme": "dark",
+    "accent": "#E11D48",
+    "display": "Anton",
+    "radius": 1
+  };
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="traino/design-canvas.jsx"></script>
+<script type="text/babel" src="traino/tweaks-panel.jsx"></script>
+
+<script type="text/babel" src="traino/tokens.jsx"></script>
+<script type="text/babel" src="traino/icons.jsx"></script>
+<script type="text/babel" src="traino/ui.jsx"></script>
+
+<script type="text/babel" src="traino/data.jsx"></script>
+<script type="text/babel" src="traino/finance-data.jsx"></script>
+<script type="text/babel" src="traino/finance-ui.jsx"></script>
+<script type="text/babel" src="traino/finance-coach.jsx"></script>
+<script type="text/babel" src="traino/admin-redesign.jsx"></script>
+
+<script type="text/babel">
+  const { useMemo } = React;
+
+  function App() {
+    const [tw, setTweak] = useTweaks(window.TRAINO_TWEAKS);
+    const theme = tw.theme || 'dark';
+    const accent = tw.accent || '#E11D48';
+    const radius = tw.radius != null ? tw.radius : 1;
+
+    const t = useTheme(theme, accent, radius);
+    const tDark = useTheme('dark', accent, radius);
+    const tLight = useTheme('light', accent, radius);
+
+    const displayFont = tw.display === 'Anton' ? '"Anton", system-ui'
+      : tw.display === 'Bebas' ? '"Bebas Neue", system-ui'
+      : tw.display === 'Archivo' ? '"Archivo Black", system-ui'
+      : tw.display === 'Oswald' ? '"Oswald", system-ui'
+      : '"Anton", system-ui';
+
+    return (
+      <>
+        <style>{`
+          :root {
+            --display: ${displayFont};
+            --body: "Inter Tight", system-ui, sans-serif;
+            --mono: "JetBrains Mono", monospace;
+            --accent: ${accent};
+          }
+        `}</style>
+
+        <DesignCanvas title="Traino · Admin Redesign">
+
+          <DCSection id="admin-redesign" title="Admin Redesign" subtitle="11 telas — visão financeira, cobranças, transações, repasses, inadimplentes, contas bancárias, webhooks, planos, logs, canais e configurações">
+            <DCArtboard id="adr-finvisao" label="01 · Visão Financeira (MRR vs GMV)" width={1440} height={900}>
+              <AdFinVisao theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-cobrancas" label="02 · Cobranças (todas)" width={1440} height={900}>
+              <AdFinCobrancas theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-transacoes" label="03 · Transações (breakdown)" width={1440} height={900}>
+              <AdFinTransacoes theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-repasses" label="04 · Repasses (payouts)" width={1440} height={900}>
+              <AdFinRepasses theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-inadimplentes" label="05 · Inadimplentes + régua" width={1440} height={900}>
+              <AdFinInadimplentes theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank" label="06 · Contas Bancárias · revisão" width={1440} height={900}>
+              <AdContasBancarias theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank-revealed" label="06b · Contas Bancárias · dados revelados" width={1440} height={900}>
+              <AdContasBancarias theme={tDark} revealedData/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank-restricted" label="06c · Contas Bancárias · status restrito" width={1440} height={900}>
+              <AdContasBancarias theme={tDark} selectedId="br4"/>
+            </DCArtboard>
+            <DCArtboard id="adr-webhooks" label="07 · Webhooks & Gateway" width={1440} height={900}>
+              <AdWebhooks theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-planos" label="08 · Planos & Features (matriz + overrides)" width={1440} height={900}>
+              <AdPlanos theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-logs" label="09 · Logs de envio (push · email · WA)" width={1440} height={900}>
+              <AdLogsEnvio theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-canais" label="10 · Canais (WhatsApp não conectado)" width={1440} height={900}>
+              <AdCanais theme={tDark}/>
+            </DCArtboard>
+            <DCArtboard id="adr-config" label="11 · Configurações (taxas + crons)" width={1440} height={900}>
+              <AdConfiguracoes theme={tDark}/>
+            </DCArtboard>
+
+            <DCArtboard id="adr-finvisao-light" label="01L · Visão Financeira · Light" width={1440} height={900}>
+              <AdFinVisao theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-cobrancas-light" label="02L · Cobranças · Light" width={1440} height={900}>
+              <AdFinCobrancas theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-transacoes-light" label="03L · Transações · Light" width={1440} height={900}>
+              <AdFinTransacoes theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-repasses-light" label="04L · Repasses · Light" width={1440} height={900}>
+              <AdFinRepasses theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-inadimplentes-light" label="05L · Inadimplentes · Light" width={1440} height={900}>
+              <AdFinInadimplentes theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-bank-light" label="06L · Contas Bancárias · Light" width={1440} height={900}>
+              <AdContasBancarias theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-webhooks-light" label="07L · Webhooks · Light" width={1440} height={900}>
+              <AdWebhooks theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-planos-light" label="08L · Planos & Features · Light" width={1440} height={900}>
+              <AdPlanos theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-logs-light" label="09L · Logs de envio · Light" width={1440} height={900}>
+              <AdLogsEnvio theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-canais-light" label="10L · Canais · Light" width={1440} height={900}>
+              <AdCanais theme={tLight}/>
+            </DCArtboard>
+            <DCArtboard id="adr-config-light" label="11L · Configurações · Light" width={1440} height={900}>
+              <AdConfiguracoes theme={tLight}/>
+            </DCArtboard>
+          </DCSection>
+
+        </DesignCanvas>
+
+        <TweaksPanel title="Tweaks · Admin">
+          <TweakSection label="Tema">
+            <TweakRadio
+              label="Modo"
+              value={tw.theme}
+              onChange={(v) => setTweak('theme', v)}
+              options={[
+                { label: 'Dark', value: 'dark' },
+                { label: 'Light', value: 'light' },
+              ]}
+            />
+          </TweakSection>
+          <TweakSection label="Marca">
+            <TweakColor
+              label="Cor de destaque"
+              value={accent}
+              onChange={(v) => setTweak('accent', v)}
+              options={['#E11D48', '#DC2626', '#F43F5E', '#F97316', '#FB923C']}
+            />
+          </TweakSection>
+        </TweaksPanel>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('app')).render(<App />);
+</script>
+</body>
+</html>
